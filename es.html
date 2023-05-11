@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta lang="de"/>
+        <meta charset="utf-8"/>
+        <meta name="viewport" content="device=device-width, initial-scaling=1"/>
+        <link rel="Stylesheet" type="text/css" href="probestyle.css"/>
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+        <title>Candle Bibliothek</title>
+    </head>
+    <body>
+        <header>
+                <h1 class="kopf" >
+                    <br><br>
+                    Bibliothek <a href="index.html" id="bildID"> <img id="CandleID" src="pictures/Candle.png" alt="Bild von einer Kerze"
+                        width="200" height="192"/>  </a>
+                     <br><br> Candle
+                </h1>  
+                <div> 
+                    <a id="uberuns" href="uberuns.html">Über Uns</a>
+                    <a  id="buecher" href="buecher.html">Bücher</a> 
+                    <a  id="meinebuecher" href="meinebuecher.html">Meine Bücher</a>
+                    <form action="">
+                        <input class="suchleiste" type="search" placeholder="Suche..."  >
+                        <button type="submit" id="buttonID" class="searchButton"><i class="fa fa-search"></i> </button> 
+                    </form>
+                    <a id="erweitertesuche" href="erweitertesuche.html">Erweiterte Suche</a>
+                    <a href="warenkorb.html" id="warenKorbID"> <img id="shoppingCard" src="pictures/shopingcart.png" alt="Bild von einem Wagen"
+                        width="50" height="50"/>  </a>
+                </div>
+        </header>
+        <div class="haupt">
+            <!--fourth Item-->
+            <div id="firstItem" class="items" >
+                <img src="pictures/es.jpg" width="125" height="200"/> 
+                    <h3 class="headerinItem">
+                        Es
+                    </h3>
+                    <p class="discinItem">Verfasser: Stephen King <br> 
+                    Erscheinungsjahr: 2011 <br>
+                    Verlag: Heyne <br>
+                    Kategorie: Horror
+                    </p>
+                    <a class="redbutton"  href="">Verfügbar ab: 10.05.2023</a>
+                    <img id="shoppingwagen" src="pictures/shopping_cart.png" alt="shoppingwagen" href=""></a>
+                    
+                    <p class="percypar">
+                        <strong style="font-size: 25px;">Inhalt</strong> <br> 
+                        Inhalt:
+                        In Derry, Maine, schlummert das Böse in der Kanalisation: Alle 28 Jahre wacht es auf und muss fressen.
+                        Jetzt taucht »Es« wieder empor. Sieben Freunde entschließen sich, dem Grauen entgegenzutreten und ein Ende zu setzen.
+                        <br><br>
+                        <strong style="font-size: 25px;">Details</strong> <br> 
+                        ISBN: 978-3-453-43577-3 <br>
+                        Sprahce: Deutsch <br>
+                        Stichwörter: Horror, clown, Teenager, Monster
+
+                    </p>
+            </div>
+        </div> 
+
+        <!--Link JS file-->
+        <script src="burgerIcon.js"></script>
+        <!--If it was small and got big, it calls the function only one time and doesn't do it all the time-->
+        <script>
+            var widthissue = false;
+      window.addEventListener("resize", function(event) {
+        if(window.innerWidth > 800 && widthissue) {
+            widthissue = false
+            unset()
+        } 
+        else if(window.innerWidth < 800) widthissue = true;
+})
+        
+        </script>
+
+        <nav id="activeid" class="active">  
+            <div class="navLinks">    
+              <input class="nav-toggleclass"id="nav-toggle" type="checkbox" onclick="openNav()";> 
+              <label for="nav-toggle" class="icon-burger" >
+                    <div class="line"></div>
+                    <div class="line"></div>
+                    <div class="line"></div>
+                </label>
+            </nav>
+            
+
+        <footer class="fuss" >
+            <div> 
+                <a id="impressum" href="impressum.html">Impressum</a>
+                <a  id="kontakt" href="kontakt.html">Kontakt</a> 
+                <a  id="datenschutz" href="datenschutz.html">Datenschutz</a>
+            </div>
+        </footer>
+    </body>
+    
+</html>
