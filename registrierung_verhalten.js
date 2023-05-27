@@ -48,6 +48,8 @@ function checkIfElementHasValue(element) {
         || regex_onlyWhitespaces.test(element.value)) {
         return false;
     }
+
+    
     else {
         return true;
     }

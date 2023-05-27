@@ -1,3 +1,15 @@
+<?php
+    if(isset($_POST['submit'])){
+        if(empty($_POST['vorName']) || empty($_POST['nachName']) || empty($_POST['strasse']) || 
+        empty($_POST['hausnummer']) || empty($_POST['postleitzahl']) || empty($_POST['ort']) || 
+        empty($_POST['emailRep']) || empty($_POST['email']) || empty($_POST['passwort']) || empty($_POST['passwortRep']))
+        {
+            
+            
+        }
+    }
+?>
+
 <!DOCTYPE html>
 <html>
 
@@ -39,7 +51,7 @@
 
             <!--Bei action wird später eine php-Datei eingefügt,
                 welche sich um die Verarbeitung der Daten kümmert.-->
-            <form id="registrierungForm" action="">
+            <form id="registrierungForm" action="registrierung.php" method="post">
                 <div class="container">
                     <span id="registrierungTitel" > Registrierung </span>
                     <br>

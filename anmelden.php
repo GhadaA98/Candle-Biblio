@@ -56,7 +56,7 @@
                                 <hr>
             
                                 <div>
-                                    <form class="anmeldung-überschriften" action="warenkorb.php">
+                                    <form class="anmeldung-überschriften" action="warenkorb.php" method="POST">
                                         Karten-ID <span id="question-mark">
                                                 <svg width="20px" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
                                                     <path d="M464 256A208 208 0 1 0 48 256a208 208 0 1 0 416 0zM0 256a256
