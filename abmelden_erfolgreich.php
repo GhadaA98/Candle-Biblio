@@ -1,7 +1,8 @@
 <!DOCTYPE html>
 <?php 
 session_start();
-$_SESSION['eingeloggt'] = 3;
+session_unset();
+session_destroy();
 
     echo '
     <html>
