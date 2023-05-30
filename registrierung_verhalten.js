@@ -646,7 +646,7 @@ function checkForPossibleSubmit() {
     if (firstName && lastName && streetName && houseNumber && plz && city &&
         emailAddress && repeatEmailAddress && password && repeatPassword) {
         // TODO: Formular submitten.
-        window.location.replace("registrierung_erfolgreich.html");
+        window.location.replace("registrierung_erfolgreich.php");
 
     }
     else

@@ -1,6 +1,6 @@
 <?php
         session_start();
-        if($_SESSION['eingeloggt'] == 3 ){
+        if(isset($_SESSION['eingeloggt'])  && $_SESSION['eingeloggt'] == 3 ){
             echo '<!DOCTYPE html>
             <html>
                 <head>
