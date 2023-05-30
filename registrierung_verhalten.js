@@ -632,7 +632,7 @@ function checkRepeat_Password() {
  * Ist dies der Fall, werden die Daten verarbeitet
  * und der Nutzer wird auf die Seite "Erfolgreich registriert" weitergeleitet.
  */
-function checkForPossibleSubmit() {
+/*function checkForPossibleSubmit() {
     var firstName = checkFirstName();
     var lastName = checkLastName();
     var streetName = checkStreetName();
@@ -654,4 +654,4 @@ function checkForPossibleSubmit() {
         // TODO: Soll irgendetwas passieren?
         return false;
     }
-}
+}*/

@@ -101,6 +101,9 @@
 </html>';
 
     }else{
+        session_unset();
+        session_destroy();
+       
         echo '
     <html>
         <head>
@@ -125,7 +128,7 @@
                     <a id="uberuns" href="uberuns.html">Über Uns</a>
                     <a id="buecher" href="buecher.html">Bücher</a> 
                     <a id="meinebuecher" href="anmelden_meinebuecher.php">Meine Bücher</a>
-                    <a  id="abmelden" href="abmelden.html">Abmelden</a>
+                    <a  id="abmelden" href="abmelden.php">Abmelden</a>
                     <form action="">
                         <input class="suchleiste" type="search" placeholder="Suche..."  >
                         <button type="submit" id="buttonID" class="searchButton"><i class="fa fa-search"></i> </button>
@@ -197,6 +200,7 @@
         </body>
         
     </html>';
+    exit();
     }
 
     ?>
