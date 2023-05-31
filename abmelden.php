@@ -51,7 +51,7 @@
 
                 <div class="buttonContainer">
                     <a id="backToHomeButton" href="abmelden_erfolgreich.php">Bestätigen</a>
-                    <a id="logInAgainButton" href="meinebuecher.html">Abbrechen</a>
+                    <a id="logInAgainButton" href="meinebuecher.php">Abbrechen</a>
                 </div>
 
                 <br><br><br>
