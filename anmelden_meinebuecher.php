@@ -91,7 +91,7 @@
                 <body>
             
                     <script type="text/javascript">
-                        sessionStorage.setItem("clicked-last", "warenkorb.html")
+                        sessionStorage.setItem("clicked-last", "warenkorb.php")
                     </script>
             
             
@@ -201,5 +201,3 @@
             
                
     } 
-        
-        
