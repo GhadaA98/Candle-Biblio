@@ -36,12 +36,69 @@
     <!------------------------------------------------------------------------->
 
     <div class="hauptcontainer">
-        <form action="su">
-
-        </form>
         <h1 id="searchResult_heading">Suchergebnisse</h1>
         <div id="searchResult_container">
             <?php
+
+            /* Eingegebene Daten in Variablen speichern */
+            $dropdown1 = $_GET['dropdown1'];
+            $search1 = $_GET['search1'];
+
+            $andOr1 = $_GET['and_or1'];
+            if ($andOr1 == 'und') {
+                $andOr1 = 'AND';
+            }
+            else {
+                $andOr1 = 'OR';
+            }
+            $dropdown2 = $_GET['dropdown2'];
+            $search2 = $_GET['search2'];
+
+            $andOr2 = $_GET['and_or2'];
+            if ($andOr2 == 'und') {
+                $andOr2 = 'AND';
+            }
+            else {
+                $andOr2 = 'OR';
+            }
+            $dropdown3 = $_GET['dropdown3'];
+            $search3 = $_GET['search3'];
+
+            /* TODO: Datum/Jahr */
+
+            $language = $_GET['language'];
+            if ($language == 'Alle Sprachen') {
+                $language = '%%';
+            }
+
+            $available = isset($_GET['status']);
+            if ($available) {
+                $available = 'Verfügbar';
+            }
+            else {
+                $available = '%%';
+            }
+
+            /* SQL-Befehl zusammenstellen */
+            $sql = "SELECT b.BuchID, b.Titel, b.Erscheinungsjahr, b.Bild, 
+            b.Verlag, GROUP_CONCAT(DISTINCT CONCAT(a.VorName, ' ', a.NachName) SEPARATOR ', ') AS 'Autor',
+            GROUP_CONCAT(DISTINCT k.Name SEPARATOR ', ') AS 'Kategorie',
+            b.ISBN, b.Klappentext AS 'Inhalt', sp.Bezeichnung AS 'Sprache',
+            GROUP_CONCAT(DISTINCT st.Text SEPARATOR ', ') AS 'Stichwort',
+            IF(b.Anzahl!=0, 'Verfügbar', CONCAT('Verfügbar ab: ', 'Test!')) AS 'Verfügbarkeit' FROM `buch` AS b
+            INNER JOIN `buch_verfasst_von_autor` AS bvva ON b.BuchID = bvva.BuchID
+            INNER JOIN `autor` AS a ON bvva.AutorNr = a.AutorNr
+            INNER JOIN `buch_hat_kategorie` AS bhk ON bhk.BuchID = b.BuchID
+            INNER JOIN `kategorie` AS k ON k.KategorieID = bhk.KategorieID
+            INNER JOIN `sprache` AS sp ON sp.SprachenID = b.SprachenID
+            INNER JOIN `buch_hat_stichwort` AS bhs ON bhs.BuchID = b.BuchID
+            INNER JOIN `stichwort` AS st ON st.StichwortID = bhs.StichwortID
+            GROUP BY b.BuchID
+            HAVING $dropdown1 LIKE '%$search1%'
+            $andOr1 $dropdown2 LIKE '%$search2%'
+            $andOr2 $dropdown3 LIKE '%$search3%'
+            AND Sprache LIKE '$language'
+            AND Verfügbarkeit LIKE '$available';";
 
             $servername = "localhost";
             $username = "web_b-3";
@@ -54,15 +111,6 @@
                 die("Verbindung fehlgeschlagen: " . mysqli_connect_error());
             }
 
-            $sql = "SELECT b.BuchID, b.Titel, b.Erscheinungsjahr, b.Bild,
-            b.Verlag, GROUP_CONCAT(DISTINCT CONCAT(a.VorName, ' ', a.NachName) SEPARATOR ', ') AS 'Autor',
-            GROUP_CONCAT(DISTINCT k.Name SEPARATOR ', ') AS 'Kategorie',
-            IF(b.Anzahl!=0, 'Verfügbar', 'Verfügbar ab: ') AS 'Verfügbarkeit' FROM `buch` AS b
-            INNER JOIN `buch_verfasst_von_autor` AS bvva ON b.BuchID = bvva.BuchID
-            INNER JOIN `autor` AS a ON bvva.AutorNr = a.AutorNr
-            INNER JOIN `buch_hat_kategorie` AS bhk ON bhk.BuchID = b.BuchID
-            INNER JOIN `kategorie` AS k ON k.KategorieID = bhk.KategorieID
-            GROUP BY b.BuchID";
             $result = mysqli_query($connection, $sql);
             $counter = 0;
             if (mysqli_num_rows($result) > 0) {
@@ -82,20 +130,22 @@
 
                     echo "<div class='book_container'>
                             <div class='bookCover_container'>
-                                <img class=bookCover' src='$bookCover' alt='fehler'>
+                                <img class='bookCover' src='pictures/$bookCover' alt='Kein Bild vorhanden'>
                             </div>
                             <div class='bookDetails_container'>
                                 <h2 class='bookTitle'>$bookTitle</h2>
-                                <p class='author'>Verfasser: $bookAuthor</p>
-                                <p class='publishing_year'>Erscheinungsjahr: $bookPublishingYear</p>
-                                <p class='publisher'>Verlag: $bookPublisher</p>
-                                <p class='category'>Kategorie: $bookCategory</p>
+                                <div class='bookDetails'>
+                                    <p class='author'>Verfasser: $bookAuthor</p>
+                                    <p class='publishing_year'>Erscheinungsjahr: $bookPublishingYear</p>
+                                    <p class='publisher'>Verlag: $bookPublisher</p>
+                                    <p class='category'>Kategorie: $bookCategory</p>
+                                </div>
                                 <div class='available_container'>
-                                    <p id='$bookID' class='available'>$bookAvailability</p>
+                                    <p id='available_$bookID' class='available'>$bookAvailability</p>
                                     <!--TODO: Auslagern-->
                                     <script type='text/javascript' language='JavaScript'>
                                         (function() {
-                                            var currentElement = document.getElementById('$bookID');
+                                            var currentElement = document.getElementById('available_$bookID');
                                             var parentDiv = currentElement.parentElement;
                                             if (currentElement.innerHTML == 'Verfügbar') {
                                                 parentDiv.style.backgroundColor = '#70AD47';
