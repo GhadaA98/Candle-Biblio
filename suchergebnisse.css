@@ -27,6 +27,7 @@
     display: flex;
     /*Einzelne Elemente nebeneinander anzeigen.*/
     flex-direction: row;
+    cursor: pointer;
 }
 
 .bookCover_container {
