@@ -15,7 +15,9 @@ document.getElementById("header").innerHTML = `
             Meine Bücher</a>
         <a id='abmelden' href='abmelden.php'>Abmelden</a>
         <form action='suchergebnisse.php'>
-            <input class='suchleiste' type='search' placeholder='Suche...'>
+            <input type="hidden" name="searchType" value="simple">
+            <input name="searchFor" class='suchleiste' type='search' 
+                placeholder='Suche...'>
             <button type='submit' id='buttonID' class='searchButton'>
                 <i class='fa fa-search'></i>
             </button> 
