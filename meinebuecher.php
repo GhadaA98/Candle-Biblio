@@ -23,7 +23,7 @@
                    </h1>  
                    <div> 
                        <a id="uberuns" href="uberuns.html">Über Uns</a>
-                       <a  id="buecher" href="buecher.html">Bücher</a> 
+                       <a  id="buecher" href="buecher.php">Bücher</a> 
                        <a id="meinebuecher" href="meinebuecher.php">Meine Bücher</a>
                        <a  id="abmelden" href="abmelden.php">Abmelden</a>
                        <form action="">

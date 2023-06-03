@@ -8,29 +8,10 @@
            <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
            <title>Candle Bibliothek | Bücher</title>
            <link rel="icon" href="pictures/candle.png">
+           <script src="notwendiges_laden.js" defer></script>
        </head>
        <body>
-           <header>
-                   <h1 class="kopf" >
-                       <br><br>
-                       Bibliothek <a href="index.html" id="bildID"> <img id="CandleID" src="pictures/candle.png" alt="Bild von einer Kerze"
-                                                                         width="200" height="192"/>  </a>
-                        <br><br> Candle
-                   </h1>  
-                   <div> 
-                       <a id="uberuns" href="uberuns.html">Über Uns</a>
-                       <a  id="buecher" href="buecher.html">Bücher</a> 
-                       <a id="meinebuecher" href="anmelden_meinebuecher.php">Meine Bücher</a>
-                       <a  id="abmelden" href="abmelden.php">Abmelden</a>
-                       <form action="">
-                           <input class="suchleiste" type="search" placeholder="Suche..."  >
-                           <button type="submit" id="buttonID" class="searchButton"><i class="fa fa-search"></i> </button> 
-                       </form>
-                       <a id="erweitertesuche" href="erweitertesuche.html">Erweiterte Suche</a>
-                       <a href="anmelden.php" id="warenKorbID"> <img id="shoppingCard" src="pictures/einkaufswagen.png" alt="Bild von einem Wagen"
-                           width="50" height="50"/>  </a>
-                   </div>
-           </header>
+       <header id="header"></header>
            <div class="containerofbuecher">
                <p id="büchertitel">Bücher</p>
                    <!--First Item-->
@@ -131,15 +112,9 @@
                    </label>
                </div>
            </nav>
-   
-   
-           <footer class="fuss" >
-               <div> 
-                   <a id="impressum" href="impressum.html">Impressum</a>
-                   <a  id="kontakt" href="kontakt.html">Kontakt</a> 
-                   <a  id="datenschutz" href="datenschutz.html">Datenschutz</a>
-               </div>
-           </footer>
+
+
+       <footer id="footer" class="fuss" ></footer>
        </body>
        
    </html>
