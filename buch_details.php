@@ -9,29 +9,10 @@
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
         <title>Candle Bibliothek | Details</title>
         <link rel="icon" href="pictures/candle.png">
+        <script src="notwendiges_laden.js" defer></script>
     </head>
     <body>
-        <header>
-            <h1 class="kopf" >
-                <br><br>
-                Bibliothek <a href="index.html" id="bildID"> <img id="CandleID" src="pictures/candle.png" alt="Bild von einer Kerze"
-                                                                  width="200" height="192"/>  </a>
-                 <br><br> Candle
-            </h1>  
-            <div> 
-                <a id="uberuns" href="uberuns.html">Über Uns</a>
-                <a  id="buecher" href="buecher.html">Bücher</a> 
-                <a id="meinebuecher" href="anmelden_meinebuecher.php">Meine Bücher</a>
-                <a  id="abmelden" href="abmelden.php">Abmelden</a>
-                <form action="">
-                    <input class="suchleiste" type="search" placeholder="Suche..."  >
-                    <button type="submit" id="buttonID" class="searchButton"><i class="fa fa-search"></i> </button> 
-                </form>
-                <a id="erweitertesuche" href="erweitertesuche.html">Erweiterte Suche</a>
-                <a href="anmelden.php" id="warenKorbID"> <img id="shoppingCard" src="pictures/einkaufswagen.png" alt="Bild von einem Wagen"
-                    width="50" height="50"/>  </a>    
-            </div>
-    </header>
+        <header id="header"></header>
 
     <!------------------------------------------------------------------------->
 
@@ -50,7 +31,11 @@
             GROUP_CONCAT(DISTINCT k.Name SEPARATOR ', ') AS 'Kategorie',
             b.ISBN, b.Klappentext AS 'Inhalt', sp.Bezeichnung AS 'Sprache',
             GROUP_CONCAT(DISTINCT st.Text SEPARATOR ', ') AS 'Stichwort',
-            IF(b.Anzahl!=0, 'Verfügbar', CONCAT('Verfügbar ab: ', 'Test!')) 
+            IF(b.Anzahl!=0, 'Verfügbar', CONCAT('Verfügbar ab: ', 
+            (SELECT DATE_FORMAT(DATE_ADD(ab.Enddatum, INTERVAL 1 DAY)
+            ,'%d.%m.%Y') FROM `ausgeliehenes_buch` AS ab  
+            WHERE ab.BuchID = b.BuchID 
+            ORDER BY ab.Reserviert ASC, ab.Enddatum  ASC LIMIT 1))) 
             AS 'Verfügbarkeit' FROM `buch` AS b
             INNER JOIN `buch_verfasst_von_autor` AS bvva 
             ON b.BuchID = bvva.BuchID
@@ -170,40 +155,24 @@
 
     <!------------------------------------------------------------------------->
 
-           <!--Link JS file-->
-           <script src="burgerIcon.js"></script>
-           <!--If it was small and got big, it calls the function only one time and doesn't do it all the time-->
-           <script>
-               var widthissue = false;
-         window.addEventListener("resize", function(event) {
-           if(window.innerWidth > 800 && widthissue) {
-               widthissue = false
-               unset()
-           } 
-           else if(window.innerWidth < 800) widthissue = true;
-   })
-           
-           </script>
+    <!--Link JS file-->
+    <script src="burgerIcon.js"></script>
+    <!--If it was small and got big, 
+        it calls the function only one time and doesn't do it all the time-->
+    <script>
+        var widthissue = false;
+        window.addEventListener("resize", function(event) {
+            if(window.innerWidth > 800 && widthissue) {
+                widthissue = false
+                unset()
+            } 
+            else if(window.innerWidth < 800) widthissue = true;
+        })
+    </script>
    
-           <nav id="activeid" class="active">
-               <div class="navLinks">
-                   <input class="nav-toggleclass"id="nav-toggle" type="checkbox" onclick="openNav()";>
-                   <label for="nav-toggle" class="icon-burger" >
-                       <div class="line"></div>
-                       <div class="line"></div>
-                       <div class="line"></div>
-                   </label>
-               </div>
-           </nav>
+    <nav id="activeid" class="active"></nav>
    
-   
-           <footer class="fuss" >
-               <div> 
-                   <a id="impressum" href="impressum.html">Impressum</a>
-                   <a  id="kontakt" href="kontakt.html">Kontakt</a> 
-                   <a  id="datenschutz" href="datenschutz.html">Datenschutz</a>
-               
-               </div>
-           </footer>
+    <footer id="footer" class="fuss" ></footer>
+    
     </body>
 </html>
