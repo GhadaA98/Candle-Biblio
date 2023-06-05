@@ -1,7 +1,7 @@
 <?php 
 session_start();
 header('Content-Type: text/html; charset=UTF-8');
-require('anmeldesystem.php');
+require('registriersystem.php');
 if(isset($_POST['Registrieren'])){
     $vorname = $_POST["vorName"];
     $nachname = $_POST['nachName'];
