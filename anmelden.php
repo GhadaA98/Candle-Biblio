@@ -27,14 +27,14 @@
                            <div> 
                                <a id="uberuns" href="uberuns.html">Über Uns</a>
                                <a  id="buecher" href="buecher.php">Bücher</a> 
-                               <a id="meinebuecher" href="meinebuecher.php">Meine Bücher</a>
+                               <a id="meinebuecher" href="anmelden_meinebuecher.php">Meine Bücher</a>
                                <a  id="abmelden" href="abmelden.php">Abmelden</a>
                                <form action="">
                                    <input class="suchleiste" type="search" placeholder="Suche..."  >
                                    <button type="submit" id="buttonID" class="searchButton"><i class="fa fa-search"></i> </button> 
                                </form>
                                <a id="erweitertesuche" href="erweitertesuche.html">Erweiterte Suche</a>
-                               <a href="warenkorb.php" id="warenKorbID"> <img id="shoppingCard" src="pictures/einkaufswagen.png" alt="Bild von einem Wagen"
+                               <a href="anmelden.php" id="warenKorbID"> <img id="shoppingCard" src="pictures/einkaufswagen.png" alt="Bild von einem Wagen"
                                    width="50" height="50"/>  </a>
                            </div>
                    </header>          

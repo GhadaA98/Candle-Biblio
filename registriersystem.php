@@ -19,7 +19,7 @@ function register($vorname,
         $vorname =  mysqli_real_escape_string($db_link, $vorname);
         $nachname =  mysqli_real_escape_string($db_link, $nachname);
        $email =  mysqli_real_escape_string($db_link, $email);
-       $passwort = md5( $passwort);
+       $passwort = mysqli_real_escape_string($db_link, $passwort);
        $ort =  mysqli_real_escape_string($db_link, $ort);
        $plz =  mysqli_real_escape_string($db_link, $plz);
        $strasse =  mysqli_real_escape_string($db_link, $strasse);

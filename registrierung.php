@@ -129,7 +129,7 @@ session_start();
             
                                     <details>
                                         <summary>Sie habe bereits ein Konto?</summary>
-                                        <p id="registrierenAusklappe"> <a href="anmelden_warenkorb.php"> Jetzt anmelden</a></p>
+                                        <p id="registrierenAusklappe"> <a href="anmelden.php"> Jetzt anmelden</a></p>
                                     </details>
                                 </div>
                             </div>

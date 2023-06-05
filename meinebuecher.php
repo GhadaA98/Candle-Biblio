@@ -1,15 +1,29 @@
 <!DOCTYPE html>
 <?php
-require('registriersystem.php');
-   session_start();
-   if(isset($_POST['Anmelden'])){
-    $kartenid = $_POST["karten-id"];
+ session_start();
+$db_link = mysqli_connect('localhost', 'web_b-3', 'een7Ao6s', 'bibliothek_candle', '3306');
+ 
+   function runSQL($sql){
+    global $db_link;
+    $db_res = mysqli_query($db_link, $sql);
+    if(!$db_res){
+        header("Location: 404.html");
+        exit;
+    }
+    return $db_res;
+}
+
+    if(isset($_POST['submit'])){
+    $kartenid = $_POST['karten-id'];
     $passwort = $_POST['password'];
+
     $existiert = runSQL("SELECT COUNT(*) FROM `benutzer` WHERE `KartenID` = '$kartenid' and `Passwort` = '$passwort'");
     $row = mysqli_fetch_array($existiert);
+    $karteexistiert = runSQL("SELECT COUNT(*) FROM `benutzer` WHERE `KartenID` = '$kartenid'");
+    $zeile = mysqli_fetch_array($karteexistiert);
     
     if($row['COUNT(*)'] > 0){ 
-
+        
             $_SESSION['eingeloggt'] = 1;
                 echo '<html>
                 <head>
@@ -33,14 +47,14 @@ require('registriersystem.php');
                             <div> 
                                 <a id="uberuns" href="uberuns.html">Über Uns</a>
                                 <a  id="buecher" href="buecher.php">Bücher</a> 
-                                <a id="meinebuecher" href="meinebuecher.php">Meine Bücher</a>
+                                <a id="meinebuecher" href="anmelden_meinebuecher.php">Meine Bücher</a>
                                 <a  id="abmelden" href="abmelden.php">Abmelden</a>
                                 <form action="">
                                     <input class="suchleiste" type="search" placeholder="Suche..."  >
                                     <button type="submit" id="buttonID" class="searchButton"><i class="fa fa-search"></i> </button> 
                                 </form>
                                 <a id="erweitertesuche" href="erweitertesuche.html">Erweiterte Suche</a>
-                                <a href="warenkorb.php" id="warenKorbID"> <img id="shoppingCard" src="pictures/einkaufswagen.png" alt="Bild von einem Wagen"
+                                <a href="anmelden.php" id="warenKorbID"> <img id="shoppingCard" src="pictures/einkaufswagen.png" alt="Bild von einem Wagen"
                                     width="50" height="50"/>  </a>
                             </div>
                     </header>
@@ -90,9 +104,13 @@ require('registriersystem.php');
                 
             </html>';
 
+        }else if($zeile['COUNT(*)'] > 0){
+            header("Location: passwort_stimmt_nicht.html");
         }else{
-            
+	 header("Location: benutzer_existiert_nicht.html");
         }
+   }else{
+    echo'not set';
    }
     
 ?>
