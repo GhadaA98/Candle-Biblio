@@ -1,8 +1,17 @@
 <!DOCTYPE html>
   
 <?php
+    require('registriersystem.php');
     session_start();
-    $_SESSION['eingeloggt'] = 1;
+    if(isset($_POST['Anmelden'])){
+     $kartenid = $_POST["karten-id"];
+     $passwort = $_POST['password'];
+     $existiert = runSQL("SELECT COUNT(*) FROM `benutzer` WHERE `KartenID` = '$kartenid' and `Passwort` = '$passwort'");
+     $row = mysqli_fetch_array($existiert);
+     
+     if($row['COUNT(*)'] > 0){ 
+ 
+             $_SESSION['eingeloggt'] = 1;
     
        echo '<html>
        <head>
@@ -97,5 +106,6 @@
        </body>
        
    </html>';
-    
+        }
+    }
 ?>
