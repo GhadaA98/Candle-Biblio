@@ -158,7 +158,7 @@
                         <br><br>
     
                     <div class="buttonContainer">
-                        <a id="backToHomeButton" href="index.html">zurück zur Startseite</a>
+                        <a id="backToHomeButton" href="index.html">Zurück zur Startseite</a>
                         
                     </div>
     
