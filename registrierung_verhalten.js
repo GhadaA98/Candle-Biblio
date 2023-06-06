@@ -249,7 +249,7 @@ function checkLastName() {
         return false;
     }
     // Fehlermeldung Groß- und Kleinschreibung
-    else if (!(/(^(von( der)?|zu)[ ][A-ZÄÖÜ][a-zäöüß]+|^[A-ZÄÖÜ][a-zäöüß]+)([-][A-ZÄÖÜ][a-zäöüß]+)?$/.test(lastName.value))) {
+    else if (!(/(^(von( der)?|zu|van)[ ][A-ZÄÖÜ][a-zäöüß]+|^[A-ZÄÖÜ][a-zäöüß]+)([-][A-ZÄÖÜ][a-zäöüß]+)?$/.test(lastName.value))) {
         showErrorMessage(lastName, 0,
             "Jeder Teil eines Nachnamens, bis auf den möglichen Namenszusatz am Anfang, "
             + "muss mit einem Großbuchstaben beginnen. "
@@ -587,7 +587,7 @@ function checkPassword() {
         return false;
     }
     // Fehlermeldung Anzahl Zeichen
-    else if (!(/.{6,}/.test(password))) {
+    else if (!(/^.{6,}$/.test(password.value))) {
         showErrorMessage(password, 0,
             "Ihr Passwort muss eine Länge von mindestens sechs Zeichen haben.");
         return false;
