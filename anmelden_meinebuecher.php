@@ -94,11 +94,6 @@
                 </head>
                 <body>
             
-                    <script type="text/javascript">
-                        sessionStorage.setItem("clicked-last", "warenkorb.php")
-                    </script>
-            
-            
                     <header>
                             <h1 class="kopf" >
                                 <br><br>
