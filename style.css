@@ -232,9 +232,16 @@ body{
   top: 250px;
   left: 60px;
 }
+
 .impressum-container h1 {
   margin-bottom: 60px;
+  font-style: italic;
 }
+
+.impressum-container h2 {
+  font-style: italic;
+}
+
 .impressum-container p {
   margin-bottom: 30px;
 }
