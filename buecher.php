@@ -136,8 +136,17 @@
                    </div>
             </div>
 
-   
-           
+
+       <script>
+           function open_bookDetails(ID) {
+               var data = new URLSearchParams();
+               data.append("bookID", ID);
+
+               var url = "http://141.19.142.11/buch_details.php?" +
+                   data.toString();
+               location.href = url;
+           }
+       </script>
    
            <!--Link JS file-->
            <script src="burgerIcon.js"></script>
