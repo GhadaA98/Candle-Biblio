@@ -13,7 +13,7 @@
        </head>
        <body>
        <header id="header"></header>
-           <div class="containerofbuecher">
+            <div class="hauptcontainer">
                <p id="büchertitel">Bücher</p>
                <?php
                $sql = '';
