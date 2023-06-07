@@ -28,9 +28,13 @@
                 <a id="buecher" href="buecher.php">Bücher</a> 
                 <a id="meinebuecher" href="anmelden_meinebuecher.php">Meine Bücher</a>
                 <a  id="abmelden" href="abmelden.php">Abmelden</a>
-                <form action="">
-                    <input class="suchleiste" type="search" placeholder="Suche..."  >
-                    <button type="submit" id="buttonID" class="searchButton"><i class="fa fa-search"></i> </button>
+                <form action="suchergebnisse.php">
+                    <input type="hidden" name="searchType" value="simple">
+                    <input name="searchFor" class="suchleiste" type="search" 
+                        placeholder="Suche...">
+                    <button type="submit" id="buttonID" class="searchButton">
+                        <i class="fa fa-search"></i>
+                    </button> 
                 </form>
                 <a id="erweitertesuche" href="erweitertesuche.html">Erweiterte Suche</a>
                 <a href="anmelden.php" id="warenKorbID"> <img id="shoppingCard" src="pictures/einkaufswagen.png" alt="Bild von einem Wagen"
@@ -128,9 +132,13 @@
                     <a id="buecher" href="buecher.php">Bücher</a> 
                     <a id="meinebuecher" href="anmelden_meinebuecher.php">Meine Bücher</a>
                     <a  id="abmelden" href="abmelden.php">Abmelden</a>
-                    <form action="">
-                        <input class="suchleiste" type="search" placeholder="Suche..."  >
-                        <button type="submit" id="buttonID" class="searchButton"><i class="fa fa-search"></i> </button>
+                    <form action="suchergebnisse.php">
+                        <input type="hidden" name="searchType" value="simple">
+                        <input name="searchFor" class="suchleiste" type="search" 
+                            placeholder="Suche...">
+                        <button type="submit" id="buttonID" class="searchButton">
+                            <i class="fa fa-search"></i>
+                        </button> 
                     </form>
                     <a id="erweitertesuche" href="erweitertesuche.html">Erweiterte Suche</a>
                     <a href="anmelden.php" id="warenKorbID"> <img id="shoppingCard" src="pictures/einkaufswagen.png" alt="Bild von einem Wagen"
@@ -150,7 +158,7 @@
                         <br><br>
     
                     <div class="buttonContainer">
-                        <a id="backToHomeButton" href="index.html">zurück zur Startseite</a>
+                        <a id="backToHomeButton" href="index.html">Zurück zur Startseite</a>
                         
                     </div>
     
