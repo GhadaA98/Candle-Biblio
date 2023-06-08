@@ -81,7 +81,8 @@
                     "<div id='bookInfo_container'>
                         <div class='book_container'>
                             <div class='bookCover_container'>
-                                <img class='bookCover' src='pictures/$bookCover'
+                                <img class='bookCover' 
+                                    src='book_covers/$bookCover'
                                     alt='Kein Bild vorhanden'>
                             </div>
                             <div class='bookDetails_container'>
