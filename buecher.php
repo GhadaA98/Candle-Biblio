@@ -77,8 +77,9 @@
                        echo "<div id='book_container$bookID' class='book_container' 
                             onclick='open_bookDetails(this.id)'>
                             <div class='bookCover_container'>
-                                <img class='bookCover' src='pictures/$bookCover'
-                                alt='Kein Bild vorhanden'>
+                                <img class='bookCover' 
+                                    src='book_covers/$bookCover'
+                                    alt='Kein Bild vorhanden'>
                             </div>
                             <div class='bookDetails_container'>
                                 <h2 class='bookTitle'>$bookTitle</h2>
