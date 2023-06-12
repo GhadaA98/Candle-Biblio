@@ -191,16 +191,7 @@ if(isset($_POST['submit'])){
 
 </script>
 <!--Burger-->
-<nav id="activeid" class="active">
-    <div class="navLinks">
-        <input class="nav-toggleclass"id="nav-toggle" type="checkbox" onclick="openNav()";>
-        <label for="nav-toggle" class="icon-burger" >
-            <div class="line"></div>
-            <div class="line"></div>
-            <div class="line"></div>
-        </label>
-    </div>
-</nav>
+<nav id="activeid" class="active"></nav>
 
 <footer id="footer" class="fuss" ></footer>
 </body>
