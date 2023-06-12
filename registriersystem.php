@@ -31,7 +31,7 @@ function register($vorname,
 
         if($row['COUNT(*)'] > 0)
         { 
-            header("Location: benutzer_schon_existiert.html");
+            header("Location: benutzer_schon_existiert.php");
             return 'Es gibt schon einen Benutzer mit der angegebenen E-Mail Adresse';
        
          }else{

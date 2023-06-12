@@ -60,7 +60,7 @@ $db_link = mysqli_connect('localhost', 'web_b-3', 'een7Ao6s', 'bibliothek_candle
                    <!--Reservieren-->
                    <div  id="reservieren">
                        <h2 id="ArtikelWarenkorb"> </h2>
-                       <a id="jetztReservieren" href="reservierung.html">Jetzt reservieren</a>
+                       <a id="jetztReservieren" href="reservierung.php">Jetzt reservieren</a>
                    </div>
                </div>
           
@@ -84,9 +84,9 @@ $db_link = mysqli_connect('localhost', 'web_b-3', 'een7Ao6s', 'bibliothek_candle
        
    </html>';
         }else if($zeile['COUNT(*)'] > 0){
-            header("Location: passwort_stimmt_nicht.html");
+            header("Location: passwort_stimmt_nicht.php");
         }else{
-            header("Location: benutzer_existiert_nicht.html");
+            header("Location: benutzer_existiert_nicht.php");
                }
           }else{
             header("Location: 404.html");

@@ -18,7 +18,37 @@ session_destroy();
 </head>
 
 <body>
-    <header id="header"></header>
+    <header id="header">
+           <h1 class="kopf" >
+               <br><br>
+               Bibliothek
+               <a href="index.html" id="bildID">
+                   <img id="CandleID" src="pictures/candle.png"
+                        alt="Bild von einer Kerze" width="200" height="192"/></a>
+               <br><br>
+               Candle
+           </h1>
+           <div>
+               <a id="uberuns" href="uberuns.html">Über Uns</a>
+               <a id="buecher" href="buecher.php">Bücher</a>
+               <a id="meinebuecher" href="anmelden_meinebuecher.php">
+                   Meine Bücher</a>
+               <form action="suchergebnisse.php">
+                   <input type="hidden" name="searchType" value="simple">
+                   <input name="searchFor" class="suchleiste" type="search"
+                          placeholder="Suche...">
+                   <button type="submit" id="buttonID" class="searchButton">
+                       <i class="fa fa-search"></i>
+                   </button>
+               </form>
+               <a id="erweitertesuche" href="erweitertesuche.html">
+                   Erweiterte Suche</a>
+               <a href="anmelden.php" id="warenKorbID">
+                   <img id="shoppingCard" src="pictures/einkaufswagen.png"
+                        alt="Bild von einem Wagen" width="50" height="50"/>
+               </a>
+           </div>
+       </header>
 
     <!--------------------------------------------------------------------->
 
@@ -32,7 +62,7 @@ session_destroy();
                 <br><br>
 
             <div class="buttonContainer">
-                <a id="backToHomeButton" href="index.html">Zur Startseite</a>
+                <a id="backToHomeButton" href="index.php">Zur Startseite</a>
                 <a id="logInAgainButton" href="anmelden_meinebuecher.php">Erneut anmelden</a>
             </div>
 

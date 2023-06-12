@@ -26,7 +26,7 @@
                         <div class="anmeldung-text">
         
                             <p id="obererText">Über die Webseite werden personenbezogene Daten erhoben und genutzt.
-                                Für Details, beziehen Sie sich bitte auf die Seite <a href="datenschutz.html">Datenschutz</a>.</p>
+                                Für Details, beziehen Sie sich bitte auf die Seite <a href="datenschutz.php">Datenschutz</a>.</p>
                         </div>
         
                         <div class="anmeldeInput">
@@ -82,7 +82,7 @@
         
                 <nav id="activeid" class="active"></nav>
         
-                <header id="header"></header>
+                <footer id="footer" class="fuss" ></footer>
             </body>
         
             

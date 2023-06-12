@@ -152,9 +152,9 @@ if(isset($_POST['submit'])){
 
 
     }else if($zeile['COUNT(*)'] > 0){
-        header("Location: passwort_stimmt_nicht.html");
+        header("Location: passwort_stimmt_nicht.php");
     }else{
-        header("Location: benutzer_existiert_nicht.html");
+        header("Location: benutzer_existiert_nicht.php");
     }
 }else{
     header("Location: 404.html");
