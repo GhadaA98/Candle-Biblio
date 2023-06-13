@@ -274,7 +274,6 @@
 
             // ID abtrennen
             ID = ID.replace('shoppingCart', '');
-            alert(ID);
 
             var request = new XMLHttpRequest();
             request.open('POST', 
