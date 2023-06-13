@@ -55,6 +55,7 @@
             if (isset($_SESSION['cart'][$bookID])) {
                 // Buch existiert im Warenkorb, kann gelöscht werden
                 unset($_SESSION['cart'][$bookID]);
+                echo "Erfolgreich entfernt.";
             }
         }
 
@@ -112,6 +113,7 @@
                 /* Maximale Menge wurde noch nicht erreicht, die Menge im
                     Warenkorb kann erhöht werden */
                 $_SESSION['cart'][$bookID]['quantity'] += 1;
+                echo "Erfolgreich erhöht.";
             }
 
         }
@@ -124,6 +126,7 @@
             if ($_SESSION['cart'][$bookID]['quantity'] > 1) {
                 // Menge des Buches kann verringert werden
                 $_SESSION['cart'][$bookID]['quantity'] -= 1;
+                echo "Erfolgreich verringert.";
             }
         }
 
