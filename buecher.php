@@ -151,7 +151,10 @@
                                     </script>
                                 </div>
                             </div>
-                            <div class='shoppingCart_container'>
+                            <!--TODO: OnClick Event auslagern-->
+                            <div class='shoppingCart_container' 
+                                id='shoppingCart$bookID'
+                                onclick='addBookToCart(this.id)'>
                                 <div class='shoppingCart'></div>
                             </div>
                         </div>";
@@ -182,6 +185,28 @@
                    data.toString();
                location.href = url;
            }
+
+           function addBookToCart(ID) {
+                // OnClick Event für open_bookDetails stoppen
+                if (!e) var e = window.event;
+                e.cancelBubble = true;
+                if (e.stopPropagation) e.stopPropagation();
+
+                // ID abtrennen
+                ID = ID.replace('shoppingCart', '');
+                alert(ID);
+
+                var request = new XMLHttpRequest();
+                request.open('POST', 
+                    'http://141.19.142.11/warenkorb_funktionen.php', true);
+                // TODO: Handler erstellen
+                request.onload = function() {
+                    console.log(this.responseText);
+                }
+                request.setRequestHeader('Content-type', 
+                    'application/x-www-form-urlencoded');
+                request.send(`function=addBookToCart&id=${ID}`);
+            }
        </script>
    
            <!--Link JS file-->
