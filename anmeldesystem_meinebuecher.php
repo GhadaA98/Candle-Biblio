@@ -19,7 +19,15 @@ if(isset($_POST['submit'])){
     $row = mysqli_fetch_array($existiert);
     $karteexistiert = runSQL("SELECT COUNT(*) FROM `benutzer` WHERE `KartenID` = '$kartenid'");
     $zeile = mysqli_fetch_array($karteexistiert);
-    header("Location: meinebuecher.php");
+    if($row['COUNT(*)'] > 0){
+
+        $_SESSION['eingeloggt'] = 1;
+        header("Location: meinebuecher.php");
+    }else if($zeile['COUNT(*)'] > 0){
+        header("Location: passwort_stimmt_nicht.php");
+    }else{
+        header("Location: benutzer_existiert_nicht.php");
+    }
 
 }else{
     header("Location: 404.html");

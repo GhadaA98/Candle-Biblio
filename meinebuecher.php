@@ -53,9 +53,7 @@
  session_start();
 
 
-    if($row['COUNT(*)'] > 0){
-
-        $_SESSION['eingeloggt'] = 1;
+    
         echo '
         
             <div class="hauptcontainer">
@@ -198,11 +196,7 @@
         mysqli_close($connection);
 
 
-    }else if($zeile['COUNT(*)'] > 0){
-        header("Location: passwort_stimmt_nicht.php");
-    }else{
-        header("Location: benutzer_existiert_nicht.php");
-    }
+    
 
 
 ?>
