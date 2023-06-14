@@ -175,6 +175,16 @@
                                                     parentDiv.style.backgroundColor 
                                                     = '#70AD47';
                                                     document.getElementById('placeholder$ausleihID').classList.add('extend');
+                                                    document.getElementById('placeholder_container$ausleihID').addEventListener('click', function(){ 
+                                                        if (!e) var e = window.event;
+                                                        e.cancelBubble = true;
+                                                        if (e.stopPropagation) e.stopPropagation();
+                                                        ID = this.id;
+                                                        var data = new URLSearchParams();
+                                                        data.append('ausleihID', ID);                                                
+                                                        var url = 'http://141.19.142.11/verlaengerung.php?' + data.toString();
+                                                        location.href = url;
+                                                    });
                                                 } 
                                                 // Ausgeliehen und nicht Verlängerbar
                                                 else if (currentElement.innerHTML.trim().includes('Rückgabe') && $bookExtendable === 0){
