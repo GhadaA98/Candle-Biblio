@@ -60,14 +60,8 @@
                             
                             Sie haben sich noch nicht registriert!
                         </p>    
-                        <input type="button" id="loginNowButton" value="jetzt Registrieren"
-                        onclick="linkToRegisterPage()">
-        
-                        <script>
-                            function linkToRegisterPage() {
-                                window.location.replace("registrierung.php");
-                            }
-                        </script>
+                        <a type="button" id="loginNowButton" href="registrierung.php"> Jetzt Registrieren </a>
+
                         <br><br><br>
                     </div>  
                 </div>
@@ -76,17 +70,7 @@
         
                 <!--Link JS file-->
                 <script src="burgerIcon.js"></script>
-                <script>
-                    var widthissue = false;
-              window.addEventListener("resize", function(event) {
-                if(window.innerWidth > 800 && widthissue) {
-                    widthissue = false
-                    unset()
-                } 
-                else if(window.innerWidth < 800) widthissue = true;
-                })
-                
-                </script>
+            <script src="resize.js"></script>
 
             <nav id="activeid" class="active"></nav>
 

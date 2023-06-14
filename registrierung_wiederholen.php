@@ -60,14 +60,7 @@
                             
                             Füllen Sie bitte alle Felder aus.
                         </p>    
-                        <input type="button" id="loginNowButton" value="Erneut Versuchen"
-                        onclick="linkToRegisterPage()">
-        
-                        <script>
-                            function linkToRegisterPage() {
-                                window.location.replace("registrierung.php");
-                            }
-                        </script>
+                        <a type="button" id="loginNowButton" href="registrierung.php"> Erneut Versuchen </a>
                         <br><br><br>
                     </div>  
                 </div>
@@ -76,17 +69,7 @@
         
                 <!--Link JS file-->
                 <script src="burgerIcon.js"></script>
-                <script>
-                    var widthissue = false;
-              window.addEventListener("resize", function(event) {
-                if(window.innerWidth > 800 && widthissue) {
-                    widthissue = false
-                    unset()
-                } 
-                else if(window.innerWidth < 800) widthissue = true;
-                })
-                
-                </script>
+            <script src="resize.js"></script>
 
             <nav id="activeid" class="active"></nav>
 

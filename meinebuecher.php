@@ -17,7 +17,7 @@
     <h1 class="kopf" >
         <br><br>
         Bibliothek
-        <a href="index.html" id="bildID">
+        <a href="index.php" id="bildID">
             <img id="CandleID" src="pictures/candle.png"
                  alt="Bild von einer Kerze" width="200" height="192"/></a>
         <br><br>
@@ -81,53 +81,71 @@ if(isset($_POST['submit'])){
                 <h1 id="searchResult_heading">Meine Bücher</h1>
                 <div id="searchResult_container">';
 
-        $sql = "SELECT b.BuchID, b.Titel, b.Bild,
+        $sql = $db_link->prepare(
+            "SELECT ab.AusleihID, ab.BuchID, b.Titel, b.Bild, ab.Verlängerbar, DATE_FORMAT(ab.Anfangsdatum, '%d.%m.%Y') as Anfangsdatum, DATE_FORMAT(ab.Enddatum, '%d.%m.%Y') as Enddatum,
             GROUP_CONCAT(DISTINCT CONCAT(a.VorName, ' ', a.NachName) 
             SEPARATOR ', ') AS 'Autor',
-            IF(b.Anzahl!=0, 'Verfügbar', CONCAT('Verfügbar ab: ', 
-            (SELECT DATE_FORMAT(DATE_ADD(ab.Enddatum, INTERVAL 1 DAY)
-            ,'%d.%m.%Y') FROM `ausgeliehenes_buch` AS ab  
-            WHERE ab.BuchID = b.BuchID
-            ORDER BY ab.Reserviert ASC, ab.Enddatum  ASC LIMIT 1))) 
-            AS 'Verfügbarkeit' FROM `buch` AS b
+            IF(
+                (SELECT ausgeliehenes_buch.Anfangsdatum FROM ausgeliehenes_buch WHERE ausgeliehenes_buch.AusleihID=ab.AusleihID) = Curdate(), 'Sofort Abholbereit', 
+                    (
+                        IF(
+                        (SELECT ausgeliehenes_buch.Anfangsdatum FROM ausgeliehenes_buch WHERE ausgeliehenes_buch.AusleihID=ab.AusleihID) > Curdate(), 
+                            CONCAT(
+                                'Abholbereit am: ', (
+                                    SELECT DATE_FORMAT(
+                                        ausgeliehenes_buch.Anfangsdatum , '%d.%m.%Y'
+                                        ) FROM ausgeliehenes_buch WHERE ausgeliehenes_buch.AusleihID=ab.AusleihID
+                                    )
+                                )
+                            , CONCAT(
+                                'Rückgabe am: ', (
+                                    SELECT DATE_FORMAT(
+                                        ausgeliehenes_buch.Enddatum , '%d.%m.%Y'
+                                        ) FROM ausgeliehenes_buch WHERE ausgeliehenes_buch.AusleihID=ab.AusleihID
+                                    )
+                                ))
+                    )
+               ) 
+            AS 'Verfügbarkeit'
+            FROM ausgeliehenes_buch AS ab 
+            INNER JOIN buch as b
+            ON ab.BuchID = b.BuchID
             INNER JOIN `buch_verfasst_von_autor` AS bvva 
             ON b.BuchID = bvva.BuchID
-            INNER JOIN `autor` AS a ON bvva.AutorNr = a.AutorNr
-            INNER JOIN `buch_hat_kategorie` AS bhk ON bhk.BuchID = b.BuchID
-            INNER JOIN `kategorie` AS k ON k.KategorieID = bhk.KategorieID
-            INNER JOIN `sprache` AS sp ON sp.SprachenID = b.SprachenID
-            INNER JOIN `buch_hat_stichwort` AS bhs ON bhs.BuchID = b.BuchID
-            INNER JOIN `stichwort` AS st ON st.StichwortID = bhs.StichwortID
-            GROUP BY b.BuchID
-            ;";
+            INNER JOIN `autor` AS a ON bvva.AutorNr = a.AutorNr 
+            WHERE ab.BenutzerID=?
+            GROUP BY ab.AusleihID;");
 
-        $servername = "localhost";
-        $username = "web_b-3";
-        $password = "een7Ao6s";
-        $dbname = "bibliothek_candle";
-
-        $connection = mysqli_connect($servername, $username, $password, $dbname);
+        $sql->bind_param("i", $BenutzerID);
+        $BenutzerID = 5;
+        $sql->execute();
+        $result = $sql->get_result();
+        $connection = $db_link;
 
         if (!$connection) {
             die("Verbindung fehlgeschlagen: " . mysqli_connect_error());
         }
 
-        $result = mysqli_query($connection, $sql);
-
         $counter = 0;
         if (mysqli_num_rows($result) > 0) {
             while($row = mysqli_fetch_assoc($result)) {
                 $bookID = $row['BuchID'];
+                $ausleihID = $row['AusleihID'];
                 $bookCover = $row['Bild'];
                 $bookTitle = $row['Titel'];
                 $bookAuthor = $row['Autor'];
                 $bookAvailability = $row['Verfügbarkeit'];
+                $bookExtendable = $row['Verlängerbar'];
+                $bookStartdate = $row['Anfangsdatum'];
+                $bookEnddate = $row['Enddatum'];
+
+                $bookStartdatePlusSeven = $bookStartdate +7;
 
                 if ($counter != 0) {
                     echo "<div class='divider'></div>";
                 }
                 // TODO: OnClick auslagern.
-                echo "<div id='book_container$bookID' class='book_container' 
+                echo "<div id='book_container$bookID+$ausleihID' class='book_container' 
                                 onclick='open_bookDetails(this.id)'>
                                 <div class='bookCover_container'>
                                     <img class='bookCover' src='book_covers/$bookCover'
@@ -140,39 +158,48 @@ if(isset($_POST['submit'])){
                                         
                                     </div>
                                     <div class='available_container'>
-                                        <p id='available_$bookID' class='available'>
-                                        $bookAvailability</p>
-                                        <!--TODO: Auslagern-->
-                                        <script type='text/javascript' 
+                                        <p id='available_$ausleihID' class='available'>
+                                        $bookAvailability</p> 
+                                    </div>
+                                    <div>
+                                        <p id='bestellungsInfo$ausleihID'></p>                                   
+                                    </div>
+                                    
+                                </div>
+                                <div class='shoppingCart_container'>
+                                   <div class='shoppingCart' id='shoppingCart$ausleihID'></div>
+                                </div>
+                                <script type='text/javascript' 
                                         language='JavaScript'>
                                             (function() {
                                                 var currentElement = document.
-                                                getElementById('available_$bookID');
-                                                var parentDiv = 
-                                                    currentElement.parentElement;
-                                                if (currentElement.innerHTML.trim() 
-                                                    == 'Verfügbar') {
+                                                getElementById('available_$ausleihID');
+                                                var parentDiv = currentElement.parentElement;
+                                                // Sofort Abholbereit
+                                                if (currentElement.innerHTML.trim() === 'Sofort Abholbereit') {
                                                     parentDiv.style.backgroundColor 
                                                     = '#70AD47';
+                                                    document.getElementById('bestellungsInfo$ausleihID').innerHTML = 'Diese Reservierung verfällt, wenn das Buch nicht bis zum $bookStartdatePlusSeven abgeholt wurde.';
+                                                    document.getElementById('shoppingCart$ausleihID').style.backgroundImage = url('pictures/bin.png')
                                                 }
-                                                else {
+                                                // Ausgeliehen und Verlängerbar
+                                                else if (currentElement.innerHTML.trim().includes('Rückgabe') && $bookExtendable === 1){
+                                                    parentDiv.style.backgroundColor 
+                                                    = '#70AD47';
+                                                } 
+                                                // Ausgeliehen und nicht Verlängerbar
+                                                else if (currentElement.innerHTML.trim().includes('Rückgabe') && $bookExtendable === 0){
                                                     parentDiv.style.backgroundColor 
                                                     = '#F34343';
+                                                } else 
+                                                // Noch nicht Ausgeliehen
+                                                {
+                                                    parentDiv.style.backgroundColor 
+                                                    = '#F34343';
+                                                    document.getElementById('bestellungsInfo$ausleihID').innerHTML = 'Dieses Buch ist für sie Reserviert.';
                                                 }
                                             })();
                                         </script>
-                                    </div>
-                                    <div>
-                                        <script>
-
-                                        </script>
-                                        <p>Helloooo</p>
-                                    
-                                    </div>
-                                </div>
-                                <div class='shoppingCart_container'>
-                                    <div class='shoppingCart'></div>
-                                </div>
                             </div>";
                 $counter++;
             }
@@ -205,6 +232,7 @@ if(isset($_POST['submit'])){
 <script>
     function open_bookDetails(ID) {
         var data = new URLSearchParams();
+        ID = ID.substr(0, ID.lastIndexOf('+'));
         data.append("bookID", ID);
 
         var url = "http://141.19.142.11/buch_details.php?" +
@@ -215,17 +243,7 @@ if(isset($_POST['submit'])){
 
 <!--Link JS file-->
 <script src="burgerIcon.js"></script>
-<script>
-    var widthissue = false;
-    window.addEventListener("resize", function(event) {
-        if(window.innerWidth > 800 && widthissue) {
-            widthissue = false
-            unset()
-        }
-        else if(window.innerWidth < 800) widthissue = true;
-    })
-
-</script>
+<script src="resize.js"></script>
 <!--Burger-->
 <nav id="activeid" class="active"></nav>
 

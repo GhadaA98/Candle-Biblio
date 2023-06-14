@@ -14,7 +14,7 @@
         <h1 class="kopf" >
             <br><br>
             Bibliothek
-            <a href="index.html" id="bildID">
+            <a href="index.php" id="bildID">
                 <img id="CandleID" src="pictures/candle.png"
                      alt="Bild von einer Kerze" width="200" height="192"/></a>
             <br><br>
@@ -152,17 +152,7 @@ session_start();
                     <!--Link JS file-->
                     <script src="burgerIcon.js"></script>
                     
-                    <script>
-                        var widthissue = false;
-                  window.addEventListener("resize", function(event) {
-                    if(window.innerWidth > 800 && widthissue) {
-                        widthissue = false
-                        unset()
-                    } 
-                    else if(window.innerWidth < 800) widthissue = true;
-            })
-                    
-                    </script>
+                    <script src="resize.js"></script>
             
                     <nav id="activeid" class="active"></nav>
             

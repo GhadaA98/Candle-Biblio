@@ -143,9 +143,9 @@
                                 <div class='available_container'>
                                     <p id='available_$bookID' class='available'>
                                         $bookAvailability</p>
-                                    <!--TODO: Auslagern-->
+                                    <!--TODO: Auslagern - Geht nicht - JS was PHP informationen braucht-->
                                     <script type='text/javascript' 
-                                        language='JavaScript'>
+                                        type='JavaScript'>
                                         (function() {
                                             var currentElement = document.
                                                 getElementById
@@ -233,16 +233,7 @@
     <script src="burgerIcon.js"></script>
     <!--If it was small and got big, 
         it calls the function only one time and doesn't do it all the time-->
-    <script>
-        var widthissue = false;
-        window.addEventListener("resize", function(event) {
-            if(window.innerWidth > 800 && widthissue) {
-                widthissue = false
-                unset()
-            } 
-            else if(window.innerWidth < 800) widthissue = true;
-        })
-    </script>
+    <script src="resize.js"></script>
    
     <nav id="activeid" class="active"></nav>
    

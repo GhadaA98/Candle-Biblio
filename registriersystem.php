@@ -16,7 +16,7 @@
     <h1 class="kopf" >
         <br><br>
         Bibliothek
-        <a href="index.html" id="bildID">
+        <a href="index.php" id="bildID">
             <img id="CandleID" src="pictures/candle.png"
                  alt="Bild von einer Kerze" width="200" height="192"/></a>
         <br><br>
@@ -151,18 +151,7 @@ function register($vorname,
                                             gültigen Ausweises, keine Bücher abgeholt werden können.
                                             </p>
                                             <br>
-                                        <!--TODO: Event für den Button befindet sich momentan
-                                            noch hier in der Datei. Soll die Funktion in eine
-                                            andere Datei verschoben werden, da sich eigentlich keine
-                                            EventListener in der HTML-Datei befinden sollen?-->
-                                        <input type="button" id="loginNowButton" value="Jetzt anmelden"
-                                        onclick="linkToLoginPage()">
-                        
-                                        <script>
-                                            function linkToLoginPage() {
-                                                window.location.replace("anmelden_meinebuecher.php");
-                                            }
-                                        </script>
+                                        <a type="button" id="loginNowButton" href="anmelden_meinebuecher.php"> Jetzt anmelden </a>
                         
                                         <br><br><br>
                                     </div>  
@@ -172,17 +161,7 @@ function register($vorname,
                         
                                 <!--Link JS file-->
                                 <script src="burgerIcon.js"></script>
-                                <script>
-                                    var widthissue = false;
-                            window.addEventListener("resize", function(event) {
-                                if(window.innerWidth > 800 && widthissue) {
-                                    widthissue = false
-                                    unset()
-                                } 
-                                else if(window.innerWidth < 800) widthissue = true;
-                                })
-                                
-                                </script>
+                                <script src="resize.js"></script>
                         
                                 <nav id="activeid" class="active"></nav>
                         

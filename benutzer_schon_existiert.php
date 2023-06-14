@@ -59,15 +59,8 @@
                         <p id="textFirstHalf">
                             
                             Benutzer schon vorhanden!
-                        </p>    
-                        <input type="button" id="loginNowButton" value="anmelden"
-                        onclick="linkToRegisterPage()">
-        
-                        <script>
-                            function linkToRegisterPage() {
-                                window.location.replace("anmelden.php");
-                            }
-                        </script>
+                        </p>
+                        <a type="button" id="loginNowButton" href="anmelden.php"> Anmelden </a>
                         <br><br><br>
                     </div>  
                 </div>
@@ -76,17 +69,7 @@
         
                 <!--Link JS file-->
                 <script src="burgerIcon.js"></script>
-                <script>
-                    var widthissue = false;
-              window.addEventListener("resize", function(event) {
-                if(window.innerWidth > 800 && widthissue) {
-                    widthissue = false
-                    unset()
-                } 
-                else if(window.innerWidth < 800) widthissue = true;
-                })
-                
-                </script>
+            <script src="resize.js"></script>
 
             <nav id="activeid" class="active"></nav>
 
