@@ -354,7 +354,7 @@ TODO (optional, geringe Priorität):
         }
 
         function open_reservation() {
-            var url = "http://141.19.142.11/reservierung.php";
+            var url = "http://141.19.142.11/anmelden.php";
             location.href = url;
         }
     </script>

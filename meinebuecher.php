@@ -187,6 +187,16 @@
                                                     = '#F34343';
                                                     document.getElementById('bestellungsInfo$ausleihID').innerHTML = 'Dieses Buch ist für sie Reserviert.';
                                                     document.getElementById('placeholder$ausleihID').classList.add('bin');
+                                                    document.getElementById('placeholder_container$ausleihID').addEventListener('click', function(){ 
+                                                        if (!e) var e = window.event;
+                                                        e.cancelBubble = true;
+                                                        if (e.stopPropagation) e.stopPropagation();
+                                                        ID = this.id;
+                                                        var data = new URLSearchParams();
+                                                        data.append('ausleihID', ID);                                                
+                                                        var url = 'http://141.19.142.11/loeschen_meine_buecher.php?' + data.toString();
+                                                        location.href = url;
+                                                    });
                                                 }
                                             })();
                                         </script>

@@ -50,6 +50,8 @@
   </div>
 </header>
 <div class="hauptcontainer">
+  <h1 id="searchResult_heading">Reservierung stornieren</h1>
+  <div id="searchResult_container">
   <?php
   $servername = "localhost";
   $username = "web_b-3";
@@ -126,6 +128,8 @@
       $bookStartdate = $row['Anfangsdatum'];
       $bookEnddate = $row['Enddatum'];
 
+      $bookStartdatePlusSeven = $bookStartdate +7;
+
       /* TODO: OnClick auslagern. */
       echo "<div id='book_container$bookID+$ausleihID' class='book_container' 
                                 onclick='open_bookDetails(this.id)'>
@@ -162,29 +166,9 @@
                                                     parentDiv.style.backgroundColor 
                                                     = '#70AD47';
                                                     document.getElementById('bestellungsInfo$ausleihID').innerHTML = 'Diese Reservierung verfällt, wenn das Buch nicht bis zum $bookStartdatePlusSeven abgeholt wurde.';
-                                                    document.getElementById('placeholder$ausleihID').classList.add('bin');
-                                                    document.getElementById('placeholder_container$ausleihID').addEventListener('click', function(){ 
-                                                        if (!e) var e = window.event;
-                                                        e.cancelBubble = true;
-                                                        if (e.stopPropagation) e.stopPropagation();
-                                                        ID = this.id;
-                                                        var data = new URLSearchParams();
-                                                        data.append('ausleihID', ID);                                                
-                                                        var url = 'http://141.19.142.11/loeschen_meine_buecher.php?' + data.toString();
-                                                        location.href = url;
-                                                    });
+                                                    
                                                 }
-                                                // Ausgeliehen und Verlängerbar
-                                                else if (currentElement.innerHTML.trim().includes('Rückgabe') && $bookExtendable === 1){
-                                                    parentDiv.style.backgroundColor 
-                                                    = '#70AD47';
-                                                    document.getElementById('placeholder$ausleihID').classList.add('extend');
-                                                } 
-                                                // Ausgeliehen und nicht Verlängerbar
-                                                else if (currentElement.innerHTML.trim().includes('Rückgabe') && $bookExtendable === 0){
-                                                    parentDiv.style.backgroundColor 
-                                                    = '#F34343';
-                                                } else 
+                                                 else 
                                                 // Noch nicht Ausgeliehen
                                                 {
                                                     parentDiv.style.backgroundColor 
@@ -204,35 +188,21 @@
   if (!$result) {
     die("Ungültige SQL-Abfrage: " . mysqli_connect_error());
   }
-
+  echo "
+  <div id='verlängerungButtonContainer'>
+          <a id = 'verlängerungButton1' href='loeschen_erfolgreich_meine_buecher.php?ausleihID=$ID'>Bestätigen</a>
+          <a id = 'verlängerungButton2' href='meinebuecher.php'>Abbrechen</a>
+        </div>";
   mysqli_close($connection);
 
+
   ?>
+
+  </div>
 </div>
 
 
-<!--<div class="hauptcontainer" id="verlängerung">-->
-<!--  <h1 id="verlängerungH1">Reservierung stornieren</h1>-->
-<!--  <div id="verlängerungContent">-->
-<!--    <p id="möchten-sie">Möchten Sie die Reservierung für das folgende Buch wirklich stornieren?</p>-->
-<!---->
-<!--    <div class="item" id="verlängerungItem">-->
-<!--      <img src="pictures/the_hundred_and_one_dalmatians.jpg" alt="The Hundred and One Dalmatians" height="200">-->
-<!--      <div class="beschreibung">-->
-<!--        <h2>The Hundred and One Dalmatians</h2>-->
-<!--        <h3>von Dodie Smith</h3>-->
-<!--        <div class="b2 red">Abholbereit am: 03.05.2023</div>-->
-<!--      </div>-->
-<!--    </div>-->
-<!---->
-<!--    <div id="verlängerungButtonContainer">-->
-<!--      <a id = "verlängerungButton1" href="loeschenErfolgreich_meine_buecher.html">Bestätigen</a>-->
-<!--      <a id = "verlängerungButton2" href="meinebuecher.php">Abbrechen</a>-->
-<!--    </div>-->
-<!---->
-<!--  </div>-->
-<!---->
-<!--</div>-->
+
 
 
 

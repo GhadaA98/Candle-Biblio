@@ -49,6 +49,24 @@
     </div>
 </header>
 
+<?php
+    $ID = $_GET['ausleihID'];
+$servername = "localhost";
+$username = "web_b-3";
+$password = "een7Ao6s";
+$dbname = "bibliothek_candle";
+
+$connection =
+    mysqli_connect($servername, $username, $password, $dbname);
+
+if (!$connection) {
+    die("Verbindung fehlgeschlagen: " . mysqli_connect_error());
+}
+$sql = $connection->prepare("DELETE FROM `ausgeliehenes_buch` WHERE `ausgeliehenes_buch`.`AusleihID` = ?;");
+$sql->bind_param("i", $ID);
+
+?>
+
 <div class="hauptcontainer" id="verlängerung">
     <h1 id="verlängerungH1">Buch erfolgreich entfernt</h1>
     <div id="verlängerungContent">

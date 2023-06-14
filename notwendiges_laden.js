@@ -41,7 +41,7 @@ document.getElementById("footer").innerHTML = `
 document.getElementById("activeid").innerHTML = `
     <div class="navLinks">
         <input class="nav-toggleclass"id="nav-toggle" 
-            type="checkbox" onclick="openNav()";>
+            type="checkbox" onclick="openNav()">
         <label for="nav-toggle" class="icon-burger" >
             <div class="line"></div>
             <div class="line"></div>
