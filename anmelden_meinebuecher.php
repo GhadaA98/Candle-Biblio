@@ -53,7 +53,7 @@
         session_start();
        
         if(isset($_SESSION['eingeloggt'])  && $_SESSION['eingeloggt'] == 1 ){
-            require_once "meinebuecher.php";
+            require_once "anmeldesystem_meinebuecher.php";
         }else{
             echo '
             
