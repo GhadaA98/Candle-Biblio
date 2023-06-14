@@ -132,7 +132,7 @@
                                     $bookAvailability</p>
                                     <!--TODO: Auslagern-->
                                     <script type='text/javascript' 
-                                    language='JavaScript'>
+                                    type='JavaScript'>
                                         (function() {
                                             var currentElement = document.
                                             getElementById('available_$bookID');

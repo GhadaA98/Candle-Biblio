@@ -151,18 +151,7 @@ function register($vorname,
                                             gültigen Ausweises, keine Bücher abgeholt werden können.
                                             </p>
                                             <br>
-                                        <!--TODO: Event für den Button befindet sich momentan
-                                            noch hier in der Datei. Soll die Funktion in eine
-                                            andere Datei verschoben werden, da sich eigentlich keine
-                                            EventListener in der HTML-Datei befinden sollen?-->
-                                        <input type="button" id="loginNowButton" value="Jetzt anmelden"
-                                        onclick="linkToLoginPage()">
-                        
-                                        <script>
-                                            function linkToLoginPage() {
-                                                window.location.replace("anmelden_meinebuecher.php");
-                                            }
-                                        </script>
+                                        <a type="button" id="loginNowButton" href="anmelden_meinebuecher.php"> Jetzt anmelden </a>
                         
                                         <br><br><br>
                                     </div>  

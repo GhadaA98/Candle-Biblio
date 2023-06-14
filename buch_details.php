@@ -143,9 +143,9 @@
                                 <div class='available_container'>
                                     <p id='available_$bookID' class='available'>
                                         $bookAvailability</p>
-                                    <!--TODO: Auslagern-->
+                                    <!--TODO: Auslagern - Geht nicht - JS was PHP informationen braucht-->
                                     <script type='text/javascript' 
-                                        language='JavaScript'>
+                                        type='JavaScript'>
                                         (function() {
                                             var currentElement = document.
                                                 getElementById

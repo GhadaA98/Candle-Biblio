@@ -59,15 +59,8 @@
                         <p id="textFirstHalf">
                             
                             Das Passwort ist falsch!
-                        </p>    
-                        <input type="button" id="loginNowButton" value="erneut versuchen"
-                        onclick="linkToRegisterPage()">
-        
-                        <script>
-                            function linkToRegisterPage() {
-                                window.location.replace("anmelden.php");
-                            }
-                        </script>
+                        </p>
+                        <a type="button" id="loginNowButton" href="anmelden.php"> Erneut Versuchen </a>
                         <br><br><br>
                     </div>  
                 </div>

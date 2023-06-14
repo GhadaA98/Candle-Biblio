@@ -60,14 +60,7 @@
                             
                             Füllen Sie bitte alle Felder aus.
                         </p>    
-                        <input type="button" id="loginNowButton" value="Erneut Versuchen"
-                        onclick="linkToRegisterPage()">
-        
-                        <script>
-                            function linkToRegisterPage() {
-                                window.location.replace("registrierung.php");
-                            }
-                        </script>
+                        <a type="button" id="loginNowButton" href="registrierung.php"> Erneut Versuchen </a>
                         <br><br><br>
                     </div>  
                 </div>
