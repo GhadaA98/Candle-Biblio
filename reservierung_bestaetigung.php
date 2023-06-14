@@ -338,7 +338,17 @@ TODO:
 
     <!--Link JS file-->
     <!--If it was small and got big, it calls the function only one time and doesn't do it all the time-->
-<script src="resize.js"></script>
+    <script>
+        var widthissue = false;
+        window.addEventListener("resize", function(event) {
+            if(window.innerWidth > 800 && widthissue) {
+                widthissue = false
+                unset()
+            }
+            else if(window.innerWidth < 800) widthissue = true;
+        })
+
+    </script>
 
 <nav id="activeid" class="active"></nav>
 
