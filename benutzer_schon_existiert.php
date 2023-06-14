@@ -59,15 +59,8 @@
                         <p id="textFirstHalf">
                             
                             Benutzer schon vorhanden!
-                        </p>    
-                        <input type="button" id="loginNowButton" value="anmelden"
-                        onclick="linkToRegisterPage()">
-        
-                        <script>
-                            function linkToRegisterPage() {
-                                window.location.replace("anmelden.php");
-                            }
-                        </script>
+                        </p>
+                        <a type="button" id="loginNowButton" href="anmelden.php"> Anmelden </a>
                         <br><br><br>
                     </div>  
                 </div>

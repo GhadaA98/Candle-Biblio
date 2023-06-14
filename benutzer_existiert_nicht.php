@@ -60,14 +60,8 @@
                             
                             Sie haben sich noch nicht registriert!
                         </p>    
-                        <input type="button" id="loginNowButton" value="jetzt Registrieren"
-                        onclick="linkToRegisterPage()">
-        
-                        <script>
-                            function linkToRegisterPage() {
-                                window.location.replace("registrierung.php");
-                            }
-                        </script>
+                        <a type="button" id="loginNowButton" href="registrierung.php"> Jetzt Registrieren </a>
+
                         <br><br><br>
                     </div>  
                 </div>
