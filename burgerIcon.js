@@ -23,6 +23,14 @@ function openNav() {
         pointer-events: auto;
         opacity: 1;
       }
+      
+      #erweitertesuche{
+        position: fixed;
+        right: 450px;
+        top: 13px;
+        opacity: 1;
+        pointer-events: auto;
+      }
     
       #nav-toggle {
         opacity: 1;
@@ -39,7 +47,7 @@ function openNav() {
 
       .suchleiste{
         position: fixed;
-        right: 280px;
+        right: 233px;
         top: 0px;
       }
       #buttonID{

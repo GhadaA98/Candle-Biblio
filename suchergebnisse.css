@@ -97,6 +97,46 @@
     cursor: pointer;
 }
 
+.bin_container {
+    /* background-color: chartreuse; */
+    margin-left: auto;
+    margin-top: auto;
+    flex: 0 0 40px;
+}
+
+.bin {
+    background-image: url('pictures/bin.png');
+    width: 40px;
+    height: 40px;
+    background-size: contain;
+    background-repeat: no-repeat;
+}
+
+.bin:hover {
+    background-image: url('pictures/bin_hover.png');
+    cursor: pointer;
+}
+
+.extend {
+    background-image: url('pictures/extend.png');
+    width: 40px;
+    height: 40px;
+    background-size: contain;
+    background-repeat: no-repeat;
+}
+
+.extend:hover {
+    background-image: url('pictures/extend_hover.png');
+    cursor: pointer;
+}
+
+.placeholder_container {
+    /* background-color: chartreuse; */
+    margin-left: auto;
+    margin-top: auto;
+    flex: 0 0 40px;
+}
+
 .divider {
     margin-top: 15px;
     margin-bottom: 15px;
