@@ -1,9 +1,7 @@
 <!--
 TODO:
 - Seite ist noch nicht erreichbar
-- Jetzt reservieren Button nur klickbar machen, wenn Bücher im Warenkorb liegen
 - Löschbestätigung -> removeBookFromCart verschieben
-- ? Artikel (totale Anzahl aller Artikel)
 
 TODO (optional, geringe Priorität):
 - 80 Zeichen
@@ -25,7 +23,7 @@ TODO (optional, geringe Priorität):
         <link rel="icon" href="pictures/candle.png">
         <script src="notwendiges_laden.js" defer></script>
     </head>
-    <body>
+    <body onload="on_load()">
     <header id="header">
         <h1 class="kopf" >
             <br><br>
@@ -236,6 +234,38 @@ TODO (optional, geringe Priorität):
 
     <!-- TODO: Auslagern (falls möglich) -->
     <script>
+
+        /*
+         * Überprüft, ob Bücher im Warenkorb existieren.
+         * Ist die nicht der Fall, wird der "Jetzt reservieren" Button
+         * deaktiviert.
+         */
+        function on_load() {
+            var book_container = 
+                document.getElementsByClassName("book_container");
+            if (book_container.length > 0) {
+                // Bücher existieren, Button aktivieren
+                document.getElementById("reserveNow").disabled = false;
+                getTotalQuantity();
+            }
+            else {
+                // Bücher existieren nicht, Button deaktivieren
+                document.getElementById("reserveNow").disabled = true;
+                document.getElementById("totalQuantityText").innerHTML 
+                    = "0 Artikel";
+            }
+        }
+
+        function getTotalQuantity() {
+            const collection = document.getElementsByClassName("quantityText");
+            var totalAmount = 0;
+            for (var i = 0; i < collection.length; i++) {
+                totalAmount = totalAmount + parseInt(collection[i].innerHTML);
+            }
+            document.getElementById("totalQuantityText").innerHTML 
+                = `${totalAmount} Artikel`;
+        }
+
         function open_bookDetails(ID) {
             var data = new URLSearchParams();
             data.append("bookID", ID);
@@ -263,6 +293,7 @@ TODO (optional, geringe Priorität):
                 if (this.responseText.includes('Erfolgreich verringert')) {
                     toChange = document.getElementById(`quantityText${ID}`);
                     toChange.innerHTML = parseInt(toChange.innerHTML) - 1;
+                    getTotalQuantity();
                 }
             }
             request.setRequestHeader('Content-type', 
@@ -289,6 +320,7 @@ TODO (optional, geringe Priorität):
                 if (this.responseText.includes('Erfolgreich erhöht')) {
                     toChange = document.getElementById(`quantityText${ID}`);
                     toChange.innerHTML = parseInt(toChange.innerHTML) + 1;
+                    getTotalQuantity();
                 }
             }
             request.setRequestHeader('Content-type', 
