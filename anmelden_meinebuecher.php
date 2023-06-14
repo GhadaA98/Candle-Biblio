@@ -43,7 +43,7 @@
         </form>
         <a id="erweitertesuche" href="erweitertesuche.html">
             Erweiterte Suche</a>
-        <a href="anmelden.php" id="warenKorbID">
+        <a href="warenkorb.php" id="warenKorbID">
             <img id="shoppingCard" src="pictures/einkaufswagen.png"
                  alt="Bild von einem Wagen" width="50" height="50"/>
         </a>
@@ -71,7 +71,7 @@
                                 <hr>
             
                                 <div>
-                                    <form class="anmeldung-überschriften" accept-charset="UTF-8" action="meinebuecher.php" method="POST">
+                                    <form class="anmeldung-überschriften" accept-charset="UTF-8" action="anmeldesystem_meinebuecher.php" method="POST">
                                         Karten-ID <span id="question-mark">
                                                 <svg width="20px" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
                                                     <path d="M464 256A208 208 0 1 0 48 256a208 208 0 1 0 416 0zM0 256a256

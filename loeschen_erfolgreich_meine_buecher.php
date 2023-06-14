@@ -42,12 +42,34 @@
         </form>
         <a id="erweitertesuche" href="erweitertesuche.php">
             Erweiterte Suche</a>
-        <a href="anmelden.php" id="warenKorbID">
+        <a href="warenkorb.php" id="warenKorbID">
             <img id="shoppingCard" src="pictures/einkaufswagen.png"
                  alt="Bild von einem Wagen" width="50" height="50"/>
         </a>
     </div>
 </header>
+
+<?php
+    $ID = $_GET['ausleihID'];
+$BookID = $_GET['buchID'];
+$servername = "localhost";
+$username = "web_b-3";
+$password = "een7Ao6s";
+$dbname = "bibliothek_candle";
+
+$connection =
+    mysqli_connect($servername, $username, $password, $dbname);
+
+if (!$connection) {
+    die("Verbindung fehlgeschlagen: " . mysqli_connect_error());
+}
+$sql = $connection->prepare("
+DELETE FROM `ausgeliehenes_buch` WHERE `ausgeliehenes_buch`.`AusleihID` = ?;
+UPDATE `buch` SET `Anzahl` = Anzahl+1 WHERE `buch`.`BuchID` = ? ; 
+");
+$sql->bind_param("ii", $ID, $BookID);
+
+?>
 
 <div class="hauptcontainer" id="verlängerung">
     <h1 id="verlängerungH1">Buch erfolgreich entfernt</h1>

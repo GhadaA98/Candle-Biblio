@@ -54,7 +54,7 @@ TODO (optional, geringe Priorität):
             </form>
             <a id="erweitertesuche" href="erweitertesuche.html">
                 Erweiterte Suche</a>
-            <a href="anmelden.php" id="warenKorbID">
+            <a href="warenkorb.php" id="warenKorbID">
                 <img id="shoppingCard" src="pictures/einkaufswagen.png"
                      alt="Bild von einem Wagen" width="50" height="50"/>
             </a>
@@ -354,7 +354,7 @@ TODO (optional, geringe Priorität):
         }
 
         function open_reservation() {
-            var url = "http://141.19.142.11/reservierung.php";
+            var url = "http://141.19.142.11/anmelden.php";
             location.href = url;
         }
     </script>

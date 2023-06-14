@@ -43,7 +43,7 @@
         </form>
         <a id="erweitertesuche" href="erweitertesuche.html">
             Erweiterte Suche</a>
-        <a href="anmelden.php" id="warenKorbID">
+        <a href="warenkorb.php" id="warenKorbID">
             <img id="shoppingCard" src="pictures/einkaufswagen.png"
                  alt="Bild von einem Wagen" width="50" height="50"/>
         </a>
@@ -51,30 +51,8 @@
 </header>
 <?php
  session_start();
-$db_link = mysqli_connect('localhost', 'web_b-3', 'een7Ao6s', 'bibliothek_candle', '3306');
- 
-   function runSQL($sql){
-    global $db_link;
-    $db_res = mysqli_query($db_link, $sql);
-    if(!$db_res){
-        header("Location: 404.html");
-        exit;
-    }
-    return $db_res;
-}
+        $db_link = mysqli_connect('localhost', 'web_b-3', 'een7Ao6s', 'bibliothek_candle', '3306');
 
-if(isset($_POST['submit'])){
-    $kartenid = $_POST['karten-id'];
-    $passwort = $_POST['password'];
-
-    $existiert = runSQL("SELECT COUNT(*) FROM `benutzer` WHERE `KartenID` = '$kartenid' and `Passwort` = '$passwort'");
-    $row = mysqli_fetch_array($existiert);
-    $karteexistiert = runSQL("SELECT COUNT(*) FROM `benutzer` WHERE `KartenID` = '$kartenid'");
-    $zeile = mysqli_fetch_array($karteexistiert);
-
-    if($row['COUNT(*)'] > 0){
-
-        $_SESSION['eingeloggt'] = 1;
         echo '
         
             <div class="hauptcontainer">
@@ -166,7 +144,7 @@ if(isset($_POST['submit'])){
                                     </div>
                                     
                                 </div>
-                                <div class='placeholder_container'>
+                                <div class='placeholder_container' id='placeholder_container$ausleihID'>
                                    <div class='placeholder' id='placeholder$ausleihID'></div>
                                 </div>
                                 <script type='text/javascript' 
@@ -181,7 +159,16 @@ if(isset($_POST['submit'])){
                                                     = '#70AD47';
                                                     document.getElementById('bestellungsInfo$ausleihID').innerHTML = 'Diese Reservierung verfällt, wenn das Buch nicht bis zum $bookStartdatePlusSeven abgeholt wurde.';
                                                     document.getElementById('placeholder$ausleihID').classList.add('bin');
-                                                    document.getElementById('placeholder$ausleihID').addEventListener('click', )
+                                                    document.getElementById('placeholder_container$ausleihID').addEventListener('click', function(){ 
+                                                        if (!e) var e = window.event;
+                                                        e.cancelBubble = true;
+                                                        if (e.stopPropagation) e.stopPropagation();
+                                                        ID = this.id;
+                                                        var data = new URLSearchParams();
+                                                        data.append('ausleihID', ID);                                                
+                                                        var url = 'http://141.19.142.11/loeschen_meine_buecher.php?' + data.toString();
+                                                        location.href = url;
+                                                    });
                                                 }
                                                 // Ausgeliehen und Verlängerbar
                                                 else if (currentElement.innerHTML.trim().includes('Rückgabe') && $bookExtendable === 1){
@@ -200,6 +187,16 @@ if(isset($_POST['submit'])){
                                                     = '#F34343';
                                                     document.getElementById('bestellungsInfo$ausleihID').innerHTML = 'Dieses Buch ist für sie Reserviert.';
                                                     document.getElementById('placeholder$ausleihID').classList.add('bin');
+                                                    document.getElementById('placeholder_container$ausleihID').addEventListener('click', function(){ 
+                                                        if (!e) var e = window.event;
+                                                        e.cancelBubble = true;
+                                                        if (e.stopPropagation) e.stopPropagation();
+                                                        ID = this.id;
+                                                        var data = new URLSearchParams();
+                                                        data.append('ausleihID', ID);                                                
+                                                        var url = 'http://141.19.142.11/loeschen_meine_buecher.php?' + data.toString();
+                                                        location.href = url;
+                                                    });
                                                 }
                                             })();
                                         </script>
@@ -215,17 +212,6 @@ if(isset($_POST['submit'])){
         }
 
         mysqli_close($connection);
-
-
-    }else if($zeile['COUNT(*)'] > 0){
-        header("Location: passwort_stimmt_nicht.php");
-    }else{
-        header("Location: benutzer_existiert_nicht.php");
-    }
-}else{
-    header("Location: 404.html");
-}
-
 ?>
 
 </div>
@@ -241,6 +227,14 @@ if(isset($_POST['submit'])){
         var url = "http://141.19.142.11/buch_details.php?" +
             data.toString();
         location.href = url;
+    }
+
+    function bin (ID){
+        // OnClick Event für open_bookDetails stoppen
+        if (!e) var e = window.event;
+        e.cancelBubble = true;
+        if (e.stopPropagation) e.stopPropagation();
+        alert(ID)
     }
 </script>
 
