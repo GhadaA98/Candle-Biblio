@@ -100,17 +100,7 @@ $db_link = mysqli_connect('localhost', 'web_b-3', 'een7Ao6s', 'bibliothek_candle
                    </div>
                </div>
           
-           <script>
-               var widthissue = false;
-           window.addEventListener("resize", function(event) {
-           if(window.innerWidth > 800 && widthissue) {
-               widthissue = false
-               unset()
-           } 
-           else if(window.innerWidth < 800) widthissue = true;
-           })
-           
-           </script>
+           <script src="resize.js"></script>
    
            <nav id="activeid" class="active"></nav>
    

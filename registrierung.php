@@ -152,17 +152,7 @@ session_start();
                     <!--Link JS file-->
                     <script src="burgerIcon.js"></script>
                     
-                    <script>
-                        var widthissue = false;
-                  window.addEventListener("resize", function(event) {
-                    if(window.innerWidth > 800 && widthissue) {
-                        widthissue = false
-                        unset()
-                    } 
-                    else if(window.innerWidth < 800) widthissue = true;
-            })
-                    
-                    </script>
+                    <script src="resize.js"></script>
             
                     <nav id="activeid" class="active"></nav>
             
