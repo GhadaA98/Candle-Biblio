@@ -203,7 +203,6 @@ TODO:
 
                         }
                         else if ($quantity > $bookQuantity) {
-                            echo "Ich bin ein Platzhalter";
                             // Bücher, welche noch vorhanden sind
                             // Alle gleichen Bücher in die Datenbank einfügen 
                             $quantityNew = $quantity - $bookQuantity;
