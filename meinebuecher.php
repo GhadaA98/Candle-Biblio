@@ -166,8 +166,8 @@ if(isset($_POST['submit'])){
                                     </div>
                                     
                                 </div>
-                                <div class='shoppingCart_container'>
-                                   <div class='shoppingCart' id='shoppingCart$ausleihID'></div>
+                                <div class='placeholder_container'>
+                                   <div class='placeholder' id='placeholder$ausleihID'></div>
                                 </div>
                                 <script type='text/javascript' 
                                         language='JavaScript'>
@@ -180,12 +180,14 @@ if(isset($_POST['submit'])){
                                                     parentDiv.style.backgroundColor 
                                                     = '#70AD47';
                                                     document.getElementById('bestellungsInfo$ausleihID').innerHTML = 'Diese Reservierung verfällt, wenn das Buch nicht bis zum $bookStartdatePlusSeven abgeholt wurde.';
-                                                    document.getElementById('shoppingCart$ausleihID').style.backgroundImage = url('pictures/bin.png')
+                                                    document.getElementById('placeholder$ausleihID').classList.add('bin');
+                                                    document.getElementById('placeholder$ausleihID').addEventListener('click', )
                                                 }
                                                 // Ausgeliehen und Verlängerbar
                                                 else if (currentElement.innerHTML.trim().includes('Rückgabe') && $bookExtendable === 1){
                                                     parentDiv.style.backgroundColor 
                                                     = '#70AD47';
+                                                    document.getElementById('placeholder$ausleihID').classList.add('extend');
                                                 } 
                                                 // Ausgeliehen und nicht Verlängerbar
                                                 else if (currentElement.innerHTML.trim().includes('Rückgabe') && $bookExtendable === 0){
@@ -197,6 +199,7 @@ if(isset($_POST['submit'])){
                                                     parentDiv.style.backgroundColor 
                                                     = '#F34343';
                                                     document.getElementById('bestellungsInfo$ausleihID').innerHTML = 'Dieses Buch ist für sie Reserviert.';
+                                                    document.getElementById('placeholder$ausleihID').classList.add('bin');
                                                 }
                                             })();
                                         </script>

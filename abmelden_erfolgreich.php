@@ -27,11 +27,6 @@
         <a id="buecher" href="buecher.php">Bücher</a>
         <a id="meinebuecher" href="anmelden_meinebuecher.php">
             Meine Bücher</a>
-        <?php
-        session_start();
-        if(isset($_SESSION["eingeloggt"])  && $_SESSION["eingeloggt"] == 1 ){
-            echo "<a id='abmelden' href='abmelden.php'>Abmelden</a>";}
-        ?>
         <form action="suchergebnisse.php">
             <input type="hidden" name="searchType" value="simple">
             <input name="searchFor" class="suchleiste" type="search"
