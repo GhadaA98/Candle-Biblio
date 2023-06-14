@@ -43,7 +43,7 @@
     </form>
     <a id="erweitertesuche" href="erweitertesuche.php">
       Erweiterte Suche</a>
-    <a href="anmelden.php" id="warenKorbID">
+    <a href="warenkorb.php" id="warenKorbID">
       <img id="shoppingCard" src="pictures/einkaufswagen.png"
            alt="Bild von einem Wagen" width="50" height="50"/>
     </a>
@@ -190,7 +190,7 @@
   }
   echo "
   <div id='verlängerungButtonContainer'>
-          <a id = 'verlängerungButton1' href='loeschen_erfolgreich_meine_buecher.php?ausleihID=$ID'>Bestätigen</a>
+          <a id = 'verlängerungButton1' href='loeschen_erfolgreich_meine_buecher.php?ausleihID=$ID&buchID=$bookID'>Bestätigen</a>
           <a id = 'verlängerungButton2' href='meinebuecher.php'>Abbrechen</a>
         </div>";
   mysqli_close($connection);

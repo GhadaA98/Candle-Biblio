@@ -47,7 +47,7 @@ TODO (optional):
             </form>
             <a id="erweitertesuche" href="erweitertesuche.html">
                 Erweiterte Suche</a>
-            <a href="anmelden.php" id="warenKorbID">
+            <a href="warenkorb.php" id="warenKorbID">
                 <img id="shoppingCard" src="pictures/einkaufswagen.png"
                      alt="Bild von einem Wagen" width="50" height="50"/>
             </a>

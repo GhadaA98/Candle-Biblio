@@ -42,7 +42,7 @@
         </form>
         <a id="erweitertesuche" href="erweitertesuche.php">
             Erweiterte Suche</a>
-        <a href="anmelden.php" id="warenKorbID">
+        <a href="warenkorb.php" id="warenKorbID">
             <img id="shoppingCard" src="pictures/einkaufswagen.png"
                  alt="Bild von einem Wagen" width="50" height="50"/>
         </a>
@@ -51,6 +51,7 @@
 
 <?php
     $ID = $_GET['ausleihID'];
+$BookID = $_GET['buchID'];
 $servername = "localhost";
 $username = "web_b-3";
 $password = "een7Ao6s";
@@ -62,8 +63,11 @@ $connection =
 if (!$connection) {
     die("Verbindung fehlgeschlagen: " . mysqli_connect_error());
 }
-$sql = $connection->prepare("DELETE FROM `ausgeliehenes_buch` WHERE `ausgeliehenes_buch`.`AusleihID` = ?;");
-$sql->bind_param("i", $ID);
+$sql = $connection->prepare("
+DELETE FROM `ausgeliehenes_buch` WHERE `ausgeliehenes_buch`.`AusleihID` = ?;
+UPDATE `buch` SET `Anzahl` = Anzahl+1 WHERE `buch`.`BuchID` = ? ; 
+");
+$sql->bind_param("ii", $ID, $BookID);
 
 ?>
 
