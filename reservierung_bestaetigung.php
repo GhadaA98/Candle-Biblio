@@ -59,7 +59,7 @@ TODO:
 
         // Benutzer ID abholen
         //$userID = ?;
-        $userID = 5;
+        $userID = $_SESSION['userID'];
 
         // Überprüfen, ob Bücher im Warenkorb liegen
         if(isset($_SESSION['cart']) && !empty($_SESSION['cart'])) {

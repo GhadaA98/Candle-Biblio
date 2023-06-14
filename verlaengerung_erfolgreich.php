@@ -194,33 +194,6 @@ if (!$result) {
 }
 ?>
 
-<!--<div class="hauptcontainer" id="verlängerung">-->
-<!--    <h1 id="verlängerungH1">Buch erfolgreich verlängert</h1>-->
-<!--    <div id="verlängerungContent">-->
-<!--        <p id="möchten-sie">Das Buch wurde verlängert.<br>Neues Rückgabedatum: 10.05.2023</p>-->
-<!---->
-<!---->
-<!--        <div class="item" id="verlängerungItem">-->
-<!--            <img src="pictures/es.jpg" alt="Es" height="200">-->
-<!--            <div class="beschreibung">-->
-<!--                <h2>Es</h2>-->
-<!--                <h3>von Stephen King</h3>-->
-<!--                <div class="b2 green">Rückgabe am: 10.05.2023</div>-->
-<!--            </div>-->
-<!--        </div>-->
-<!---->
-<!--        <div id="verlängerungButtonContainer">-->
-<!--            <a id = "verlängerungErfolgreichButton1" href="meinebuecher.php">Zurück zu Meine Bücher</a>-->
-<!--        </div>-->
-<!---->
-<!--    </div>-->
-<!---->
-<!--</div>-->
-
-
-
-
-
 <!--Link JS file-->
 <!--If it was small and got big, it calls the function only one time and doesn't do it all the time-->
 <script src="resize.js"></script>

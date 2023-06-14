@@ -95,7 +95,7 @@
             GROUP BY ab.AusleihID;");
 
         $sql->bind_param("i", $BenutzerID);
-        $BenutzerID = 5;
+        $BenutzerID = $_SESSION['userID'];
         $sql->execute();
         $result = $sql->get_result();
         $connection = $db_link;

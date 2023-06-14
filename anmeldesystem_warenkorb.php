@@ -22,6 +22,17 @@ if(isset($_POST['submit'])){
     if($row['COUNT(*)'] > 0){
 
         $_SESSION['eingeloggt'] = 1;
+        if(!isset($_SESSION['userID'])){
+            $sql = $db_link->prepare("SELECT benutzer.BenutzerID FROM benutzer WHERE benutzer.KartenID = ?;");
+            $sql->bind_param("i", $kartenid);
+            $sql->execute();
+            $result = $sql->get_result();
+            if (mysqli_num_rows($result) > 0) {
+                while ($row = mysqli_fetch_assoc($result)) {
+                    $_SESSION['userID'] = $row['BenutzerID'];
+                }
+            }
+        }
         header("Location: reservierung.php");
     }else if($zeile['COUNT(*)'] > 0){
         header("Location: passwort_stimmt_nicht.php");
