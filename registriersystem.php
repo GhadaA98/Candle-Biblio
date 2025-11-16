@@ -110,9 +110,9 @@ function register($vorname,
                         WHERE b.`E-MailAdresse` = '$email'");
                     }
 
-                    // SQL-Abfrage ausführen
-			$sql = "SELECT `KartenID` FROM `benutzer` WHERE `E-MailAdresse` = '$email'";
-			$result = runSQL($sql);
+            // SQL-Abfrage ausführen
+			
+			$result = runSQL("SELECT `KartenID` FROM `benutzer` WHERE `E-MailAdresse` = '$email'");
 
 			// Überprüfen, ob die Abfrage erfolgreich war
 			if ($result->num_rows > 0) {
@@ -136,7 +136,7 @@ function register($vorname,
                                             <br><br>Ihre Karten-ID ist</p>
                                         <!--TODO: Placeholder entfernen
                                             und durch ID aus Datenbank ersetzen-->
-                                        <p id="cardID">' . htmlspecialchars($kartenid) .'</p>
+                                        <p id="cardID">' . $kartenid .'</p>
                                         <br><br>
                                         <p id="textLastHalf">
                                             Mit dieser ID und Ihrem Passwort

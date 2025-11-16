@@ -1,4 +1,5 @@
-<?php session_start();
+<?php
+ session_start();
 $db_link = mysqli_connect('localhost', 'web_b-3', 'een7Ao6s', 'bibliothek_candle', '3306');
  
    function runSQL($sql){
@@ -17,7 +18,7 @@ if(isset($_POST['submit'])){
 
     $existiert = runSQL("SELECT COUNT(*) FROM `benutzer` WHERE `KartenID` = '$kartenid' and `Passwort` = '$passwort'");
     $row = mysqli_fetch_array($existiert);
-    $karteexistiert = runSQL("SELECT COUNT(*) FROM `benutzer` WHERE `KartenID` = '$kartenid'");
+   $karteexistiert = runSQL("SELECT COUNT(*) FROM `benutzer` WHERE `KartenID` = '$kartenid'");
     $zeile = mysqli_fetch_array($karteexistiert);
     if($row['COUNT(*)'] > 0){
         $_SESSION['eingeloggt'] = 1;
